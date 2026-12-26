@@ -2,6 +2,12 @@
 
 Aplikasi Android (Kotlin + Jetpack Compose) sebagai jembatan notifikasi navigasi Google Maps ke **Huawei Band 10** melalui aplikasi **Huawei Health** tanpa menggunakan Google Maps API.
 
+## Download APK
+
+- **[Download BandNavBridge.apk (v1.0.0 — 957 KB)](https://github.com/ridovierry747/BandNavBridge/raw/main/releases/BandNavBridge.apk)**
+- **SHA-256**: `e228d66931358331018e0a3668e747620e040ae892b839ab7efe755ce4f21275`
+- **Minimal Android**: Android 8.0 (API 26)
+
 ## Fitur Utama
 
 1. **`MapsNotificationListener` (`NotificationListenerService`)**
