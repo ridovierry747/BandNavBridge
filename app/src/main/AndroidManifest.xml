@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Diperlukan pada Android 13 (API 33+) agar notifikasi ringkasan dapat ditampilkan dan diteruskan ke Huawei Health -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Opsional untuk memastikan profil getaran pada kanal notifikasi prioritas tinggi -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+        android:name=".BandNavBridgeApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.BandNavBridge">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.BandNavBridge">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Service pembaca notifikasi khusus dari Google Maps (com.google.android.apps.maps) -->
+        <service
+            android:name=".service.MapsNotificationListener"
+            android:exported="true"
+            android:label="@string/listener_service_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+    </application>
+
+</manifest>
